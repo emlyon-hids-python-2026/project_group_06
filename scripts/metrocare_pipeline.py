@@ -4,7 +4,6 @@
 
 # %% Import libraries
 
-import matplotlib.pyplot as plt
 import pandas as pd
 
 # ==========================================
@@ -13,9 +12,9 @@ import pandas as pd
 
 # %% 1. Load the data
 
-df1 = pd.read_csv("../data/HospitalER-Part1.csv", sep=";")
-df2 = pd.read_csv("../data/HospitalER-Part2.csv", sep=";")
-mapping = pd.read_excel("../data/Mapping_Table_Hospital.xlsx")
+df1 = pd.read_csv("data/HospitalER-Part1.csv", sep=";")
+df2 = pd.read_csv("data/HospitalER-Part2.csv", sep=";")
+mapping = pd.read_excel("data/Mapping_Table_Hospital.xlsx")
 
 # %% 2. Check datasets before combining
 
@@ -42,7 +41,7 @@ print("Shape:", hospital_data.shape)
 
 # %% 5. Export the resulting table to Excel
 
-hospital_data.to_excel("../data/HospitalER_Complete.xlsx", index=False)
+hospital_data.to_excel("data/HospitalER_Complete.xlsx", index=False)
 print("\nData processing completed!")
 
 # ==========================================
@@ -106,14 +105,22 @@ print(statistical_description)
 # BUSINESS QUESTIONS
 
 # 6. Total number of visits
+print("\n6. How many visits were there at the hospital?")
+print(f"Answer: {len(hospital_data)}")
 
 # 7. Number of visits per gender
-
-# 8. Top 3 departments by number of visits
+print("\n7. How many visits per gender (M / F) do we have at the hospital?")
+print("\nAnswer:")
+print(f"Male: {len(hospital_data[hospital_data['patient_gender'] == 'M'])}")
+print(f"Female: {len(hospital_data[hospital_data['patient_gender'] == 'F'])}")
 
 # 9. Average patient satisfaction
+print("\n9. What is the average satisfaction of the patient?")
+print(f"Answer: {hospital_data['patient_sat_score_on_20'].mean():.2f}")
 
 # 10. Average waiting time
+print("\n10. What is the average waiting time of the patient?")
+print(f"Answer: {hospital_data['patient_waittime'].mean():.2f}")
 
 
 # ==========================================
@@ -122,7 +129,7 @@ print(statistical_description)
 
 # 1. Number of visits per gender
 
-plt.figure()
+# plt.figure()
 
 # 2. Number of visits per department
 
