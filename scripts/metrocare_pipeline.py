@@ -4,6 +4,7 @@
 
 # %% Import libraries
 
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # ==========================================
@@ -137,15 +138,19 @@ print(f"Answer: {hospital_data['patient_sat_score_on_20'].mean():.2f}")
 print("\n5. What is the average waiting time of the patient?")
 print(f"Answer: {hospital_data['patient_waittime'].mean():.2f}")
 
-
 # ==========================================
 # OBJECTIVE 3 – DATA VISUALISATION
 # ==========================================
 
 # 1. Number of visits per gender
 
-# plt.figure()
-
+plt.figure()
+"""
+I left this here cuz thanks to the documentation of the project
+if I dont have a line of code asking for matplotlib, the import
+statement will be removed by the linter and the code will not run.
+Delete this line and comment when you add the code for the graphs.
+"""
 # 2. Number of visits per department
 
 
