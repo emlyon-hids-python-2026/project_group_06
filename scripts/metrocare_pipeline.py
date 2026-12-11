@@ -12,9 +12,9 @@ import pandas as pd
 
 # %% 1. Load the data
 
-df1 = pd.read_csv("data/HospitalER-Part1.csv", sep=";")
-df2 = pd.read_csv("data/HospitalER-Part2.csv", sep=";")
-mapping = pd.read_excel("data/Mapping_Table_Hospital.xlsx")
+df1 = pd.read_csv("../data/HospitalER-Part1.csv", sep=";")
+df2 = pd.read_csv("../data/HospitalER-Part2.csv", sep=";")
+mapping = pd.read_excel("../data/Mapping_Table_Hospital.xlsx")
 
 # %% 2. Check datasets before combining
 
@@ -41,7 +41,7 @@ print("Shape:", hospital_data.shape)
 
 # %% 5. Export the resulting table to Excel
 
-hospital_data.to_excel("data/HospitalER_Complete.xlsx", index=False)
+hospital_data.to_excel("../data/HospitalER_Complete.xlsx", index=False)
 print("\nData processing completed!")
 
 # ==========================================
