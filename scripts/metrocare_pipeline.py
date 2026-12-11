@@ -49,15 +49,59 @@ print("\nData processing completed!")
 # OBJECTIVE 2 – DATA ANALYSIS
 # ==========================================
 
-# 1. Dataset dimensions (rows and columns)
+# %% 1. Dataset dimensions (rows and columns)
 
-# 2. Column names
+print("- Technical questions from the Data Team:")
 
-# 3. First 5 rows
+print(
+    "\n1. What is the number of lines and columns in our original datasets and in our final dataset?"
+)
+print("\nAnswer:")
 
-# 4. Last 5 rows
+nb_lines_df1 = df1.shape
+print("\nShape of HospitalER-Part1:", nb_lines_df1)
 
-# 5. Statistical description
+nb_lines_df2 = df2.shape
+print("\nShape of HospitalER-Part2:", nb_lines_df2)
+
+nb_lines_mapping = mapping.shape
+print("\nMapping:", nb_lines_mapping)
+
+nb_lines_final = hospital_data.shape
+print("\nFinal dataset:", nb_lines_final)
+
+# %% 2. Column names
+
+print("\n2. What are the column names in the final dataset?")
+
+print("\nAnswer:")
+
+nb_columns = hospital_data.columns
+print(nb_columns)
+
+# %% 3. First 5 rows
+
+print("\n3. What are the top 5 lines of our dataset?")
+print("\nAnswer:")
+
+top_5_lines = hospital_data.head(5)
+print(top_5_lines)
+
+# %% 4. Last 5 rows
+
+print("\n4. What are the last 5 lines of our dataset?")
+print("\nAnswer:")
+
+last_5_lines = hospital_data.tail(5)
+print(last_5_lines)
+
+# %% 5. Statistical description
+
+print("\n5. Make a general statistical description of all the dataset.")
+print("\nAnswer:")
+
+statistical_description = hospital_data.describe(include="all")
+print(statistical_description)
 
 # BUSINESS QUESTIONS
 
