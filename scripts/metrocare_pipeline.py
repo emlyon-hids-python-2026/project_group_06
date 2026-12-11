@@ -48,6 +48,8 @@ print("\nData processing completed!")
 # OBJECTIVE 2 – DATA ANALYSIS
 # ==========================================
 
+# Technical Questions
+
 # %% 1. Dataset dimensions (rows and columns)
 
 print("- Technical questions from the Data Team:")
@@ -104,28 +106,35 @@ print(statistical_description)
 
 # BUSINESS QUESTIONS
 
-# %% 6. Total number of visits
-print("\n6. How many visits were there at the hospital?")
+# %% 1. Total number of visits
+
+print("- Business questions from the operational team:")
+
+print("\n1. How many visits were there at the hospital?")
 print(f"Answer: {len(hospital_data)}")
 
-# %% 7. Number of visits per gender
-print("\n7. How many visits per gender (M / F) do we have at the hospital?")
+# %% 2. Number of visits per gender
+
+print("\n2. How many visits per gender (M/F) do we have at the hospital?")
 print("\nAnswer:")
 print(f"Male: {len(hospital_data[hospital_data['patient_gender'] == 'M'])}")
 print(f"Female: {len(hospital_data[hospital_data['patient_gender'] == 'F'])}")
 
-# %% 8. Top 3 departments by number of visits
-print("\n7. How many visits per gender (M / F) do we have at the hospital?")
-print("\nAnswer:")
-print(f"Male: {len(hospital_data[hospital_data['patient_gender'] == 'M'])}")
-print(f"Female: {len(hospital_data[hospital_data['patient_gender'] == 'F'])}")
+# %% 3. Top 3 departments by number of visits
 
-# %% 9. Average patient satisfaction
-print("\n9. What is the average satisfaction of the patient?")
+print("\n3. What are the top 3 departments with the most visits?")
+print("\nAnswer:")
+top_3_departments = hospital_data["department_referral"].value_counts().head(3)
+print(top_3_departments.to_string(header=False))
+
+# %% 4. Average patient satisfaction
+
+print("\n4. What is the average satisfaction of the patient?")
 print(f"Answer: {hospital_data['patient_sat_score_on_20'].mean():.2f}")
 
-# %% 10. Average waiting time
-print("\n10. What is the average waiting time of the patient?")
+# %% 5. Average waiting time
+
+print("\n5. What is the average waiting time of the patient?")
 print(f"Answer: {hospital_data['patient_waittime'].mean():.2f}")
 
 
