@@ -15,7 +15,7 @@
     },
 
     // --- Python ---
-    "python.defaultInterpreterPath": "/Users/margarida/.local/share/uv/python/cpython-3.14-macos-aarch64-none/bin/python3.14",
+    "python.defaultInterpreterPath": "C:\\Users\\synne\\AppData\\Roaming\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe",
     // --- Uncomment for Windows User ---
     // "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
     "python.terminal.activateEnvironment": false,

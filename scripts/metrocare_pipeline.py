@@ -144,21 +144,64 @@ print(f"Answer: {hospital_data['patient_waittime'].mean():.2f}")
 
 # 1. Number of visits per gender
 
-plt.figure()
-"""
-I left this here cuz thanks to the documentation of the project
-if I dont have a line of code asking for matplotlib, the import
-statement will be removed by the linter and the code will not run.
-Delete this line and comment when you add the code for the graphs.
-"""
+gender_counts = hospital_data["patient_gender"].value_counts()
+
+plt.figure(figsize=(8, 5))
+gender_counts.plot(kind="bar")
+
+plt.title("Number of Visits per Gender")
+plt.xlabel("Gender")
+plt.ylabel("Number of Visits")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.savefig("../data/visits_per_gender.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+
 # 2. Number of visits per department
 
+department_counts = hospital_data["department_referral"].value_counts()
+
+plt.figure(figsize=(10, 6))
+department_counts.plot(kind="bar")
+
+plt.title("Number of Visits per Department")
+plt.xlabel("Department")
+plt.ylabel("Number of Visits")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.savefig("../data/visits_per_department.png", dpi=300, bbox_inches="tight")
+plt.show()
 
 # ==========================================
 # OBJECTIVE 4 – EXPORT RESULTS
 # ==========================================
 
 # 1. Export analysis tables to Excel
+
+# Create a dictionary to store the analysis results
+dict_analysis = {
+    "How many visits were there at the hospital?": len(hospital_data),
+    "How many visits per male patient?": len(
+        hospital_data[hospital_data["patient_gender"] == "M"]
+    ),
+    "How many visits per female patient?": len(
+        hospital_data[hospital_data["patient_gender"] == "F"]
+    ),
+    "What are the top 3 departments with the most visits?": str(
+        top_3_departments.to_dict()
+    ),
+    "What is the average patient satisfaction?": hospital_data[
+        "patient_sat_score_on_20"
+    ].mean(),
+    "What is the average waiting time?": hospital_data["patient_waittime"].mean(),
+}
+
+# Convert dictionary to a DataFrame
+df_analysis = pd.DataFrame(list(dict_analysis.items()), columns=["Question", "Answer"])
+
+# Export DataFrame to Excel
+df_analysis.to_excel("../data/MetroCare_Analysis.xlsx", index=False)
 
 # 2. Export graphs to PNG
 
