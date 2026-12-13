@@ -12,3 +12,6 @@ wheels/
 # Keep data out of git
 data/*
 !data/.gitkeep
+
+# macOS system files
+.DS_Store
