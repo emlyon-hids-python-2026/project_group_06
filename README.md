@@ -5,7 +5,7 @@ A group project for the HIDS Python Programming course. The assignment is to aut
 ## Team
 
 - Margarida Belo — Email: [maria.liragomes@edu.em-lyon.com]
-- Evamaria Castillo — Email: [evamaria.castillosanchez@edu.em-lyon.com]
+- Evamaria Castillo Sanchez — Email: [evamaria.castillosanchez@edu.em-lyon.com]
 - Synne Masdal — Email: [synne.masdal@edu.em-lyon.com]
 
 ## Project objectives

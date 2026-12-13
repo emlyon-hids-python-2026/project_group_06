@@ -142,7 +142,7 @@ print(f"Answer: {hospital_data['patient_waittime'].mean():.2f}")
 # OBJECTIVE 3 – DATA VISUALISATION
 # ==========================================
 
-# 1. Number of visits per gender
+# %% 1. Number of visits per gender
 
 gender_counts = hospital_data["patient_gender"].value_counts()
 
@@ -158,7 +158,7 @@ plt.savefig("../data/visits_per_gender.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 
-# 2. Number of visits per department
+# %% 2. Number of visits per department
 
 department_counts = hospital_data["department_referral"].value_counts()
 
@@ -177,7 +177,7 @@ plt.show()
 # OBJECTIVE 4 – EXPORT RESULTS
 # ==========================================
 
-# 1. Export analysis tables to Excel
+# %% 1. Export analysis tables to Excel
 
 # Create a dictionary to store the analysis results
 dict_analysis = {
@@ -197,12 +197,10 @@ dict_analysis = {
     "What is the average waiting time?": hospital_data["patient_waittime"].mean(),
 }
 
-# Convert dictionary to a DataFrame
+# %% Convert dictionary to a DataFrame
 df_analysis = pd.DataFrame(list(dict_analysis.items()), columns=["Question", "Answer"])
 
-# Export DataFrame to Excel
+# %% Export DataFrame to Excel
 df_analysis.to_excel("../data/MetroCare_Analysis.xlsx", index=False)
-
-# 2. Export graphs to PNG
 
 # %%
